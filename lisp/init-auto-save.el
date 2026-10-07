@@ -1,7 +1,8 @@
 ;;; init-auto-save.el
 
-(ensure-package-installed
- '(backup-each-save))
+(ignore-errors
+  (ensure-package-installed
+   '(backup-each-save)))
 
 (setq auto-save-interval 200)
 (setq auto-save-timeout 40)
@@ -17,7 +18,8 @@
  kept-old-versions 2
  version-control t) ; use versioned backups
 
-(add-hook 'after-save-hook 'backup-each-save)
+(when (require 'backup-each-save nil t)
+  (add-hook 'after-save-hook 'backup-each-save))
 
 (defun backup-each-save-filter (filename)
   (let ((ignored-filenames

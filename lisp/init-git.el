@@ -8,7 +8,7 @@
 
 ;; (setq magit-repo-dirs `())
 (setq magit-commit-signoff nil)
-(setq magit-completing-read-function 'magit-ido-completing-read)
+;; (setq magit-completing-read-function 'magit-ido-completing-read)
 (setq magit-save-some-buffers nil)
 (setq magit-remote-ref-format 'remote-slash-branch)
 (setq magit-diff-refine-hunk t)
