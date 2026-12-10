@@ -21,7 +21,7 @@
   (lexical-let ((s-f split-function))
     (lambda ()
       (interactive)
-      (func all s-f)
+      (funcall s-f)
       (set-window-buffer (next-window) (other-buffer)))))
 
 ;; (global-set-key "\C-x2"
