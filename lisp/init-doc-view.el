@@ -8,9 +8,9 @@
 ;; (when (and (not on-lab-server) (not on-ms)))
 
 
-(autoload 'pdf-view-mode "pdf-view.el" nil t)
-(add-to-list 'auto-mode-alist   '("\\.[pP][dD][fF]\\'" . pdf-view-mode))
-(add-hook 'pdf-view-mode-hook 'pdf-tools-enable-minor-modes)
+;; Must activate pdf-tools itself: autoloads of pdf-view.el alone leave
+;; `pdf-tools-enabled-modes' void, which aborts `pdf-view-mode' on a dark background.
+(pdf-loader-install)
 (add-hook 'pdf-view-mode-hook
           '(lambda nil
              (loop for key in
